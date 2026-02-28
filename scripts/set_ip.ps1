@@ -55,7 +55,7 @@ if (($adapter | Get-NetIPConfiguration).Ipv4DefaultGateway) {
 }
 
 # Add new IP to our adapter
-$adapter | New-NetIPAddress -IPAddress $CONFIG_network_ip_address -PrefixLength $CONFIG_network_subnet_mask –DefaultGateway $CONFIG_network_gateway
+$adapter | New-NetIPAddress -IPAddress $CONFIG_network_ip_address -PrefixLength $CONFIG_network_subnet_mask -DefaultGateway $CONFIG_network_gateway
 
 # Set DNS information
 if($CONFIG_network_dns_alt) {

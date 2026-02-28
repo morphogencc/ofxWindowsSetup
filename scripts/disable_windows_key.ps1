@@ -2,4 +2,5 @@
 # -------------------------
 # Disables the windows keys.  To enable them, go into the registry editor and remove the Scancode Map key in the directory below.
 
-Set-Property -path 'HKLM:\System\CurrentControlSet\Control\Keyboard Layout\' -name 'Scancode Map' -propertytype REG_BINARY -value 00000000000000000300000000005BE000005CE000000000
+$bytes = [byte[]](0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x00,0x00,0x5B,0xE0,0x00,0x00,0x5C,0xE0,0x00,0x00,0x00,0x00)
+New-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Keyboard Layout' -Name 'Scancode Map' -PropertyType Binary -Value $bytes -Force

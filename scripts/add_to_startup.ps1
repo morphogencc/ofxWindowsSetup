@@ -25,4 +25,4 @@ $shortcut.TargetPath = $target
 $shortcut.WorkingDirectory = $path
 $shortcut.Save()
 
-Move-Item $CONFIG_exe_path/startup.lnk "C:\Users\sdf\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup" -force
+Move-Item $CONFIG_exe_path/startup.lnk "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup" -force

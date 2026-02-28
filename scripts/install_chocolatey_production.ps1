@@ -1,25 +1,24 @@
-Set-ExecutionPolicy Bypass -Scope Process -Force; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
+Set-ExecutionPolicy Bypass -Scope Process -Force; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 
-chocolatey feature enable -n allowGlobalConfirmation
+choco feature enable -n allowGlobalConfirmation
 
 # web browsers
 choco install googlechrome
 
 # video
 choco install vlc
-choco install quicktime
 
 # text editors
-choco install atom
+choco install vscode
 
 # for cloning repos
 choco install git
 
 # for running C++ executables
-choco install vcredist2017
+choco install vcredist-all
 
 # for running python scripts / downloading requirements
-choco install python --version 3.5.4
+choco install python
 python -m ensurepip
 
 # for running node programs

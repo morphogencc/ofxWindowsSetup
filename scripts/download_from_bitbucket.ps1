@@ -17,4 +17,4 @@ if(!(Test-Path ./settings/config.ps1)) {
 
 . ./settings/config.ps1
 
-& 'C:\Program Files\cURL\bin\curl.exe' -v -u $SECRET_username -L "https://api.bitbucket.org/2.0/repositories/$CONFIG_team_name/$CONFIG_project_name/downloads/$file" -o $file
+& curl.exe -v -u $SECRET_username -L "https://api.bitbucket.org/2.0/repositories/$CONFIG_team_name/$CONFIG_project_name/downloads/$file" -o $file
